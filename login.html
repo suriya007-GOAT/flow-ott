@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | FLOW</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+    color:#fff;
+}
+.box{
+    background:rgba(255,255,255,0.06);
+    padding:40px;
+    border-radius:14px;
+    width:320px;
+}
+h1{
+    text-align:center;
+    color:#00d4ff;
+    letter-spacing:5px;
+}
+input{
+    width:100%;
+    padding:12px;
+    margin:15px 0;
+    border:none;
+    border-radius:6px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#00d4ff;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.error{
+    color:red;
+    text-align:center;
+    margin-top:10px;
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>FLOW</h1>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">LOGIN</button>
+    <div class="error" id="error">Invalid login</div>
+</div>
+
+<script>
+function login(){
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if(email==="admin@flow.com" && password==="123456"){
+        localStorage.setItem("flowLogin","true");
+        window.location.replace("index.html");
+    }else{
+        document.getElementById("error").style.display="block";
+    }
+}
+</script>
+
+</body>
+</html>
